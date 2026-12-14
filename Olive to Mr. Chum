@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Olive Ki Adalat — Chum Edition</title>
+  <style>
+    :root {
+      --bg1: #120924;
+      --bg2: #241042;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #f8f7ff;
+      --muted: #c7c2e2;
+      --accent: #ff4d8d;
+      --accent2: #ffb703;
+      --success: #2ec4b6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #3b1668, var(--bg1) 60%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    /* Top Page Indicator & Music Toggle */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(255, 77, 141, 0.18);
+      color: #ff8ab4;
+      border: 1px solid rgba(255, 77, 141, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .music-btn {
+      background: rgba(255, 183, 3, 0.16);
+      color: var(--accent2);
+      border: 1px solid rgba(255, 183, 3, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .music-btn:hover {
+      background: rgba(255, 183, 3, 0.28);
+    }
+
+    .progress-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .step-dot {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      transition: all 0.35s ease;
+    }
+
+    .step-dot.active {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      box-shadow: 0 0 12px rgba(255, 77, 141, 0.6);
+    }
+
+    .step-dot.done {
+      background: var(--success);
+    }
+
+    /* Screens / Pages */
+    .page {
+      display: none;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    p.sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ff7b54);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .nav-row .btn-secondary {
+      flex: 0.4;
+    }
+
+    .nav-row .btn-primary {
+      flex: 1;
+    }
+
+    /* Page 1: Runaway Arena */
+    .prank-box {
+      position: relative;
+      min-height: 190px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      overflow: hidden;
+    }
+
+    .prank-q {
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.05rem;
+      z-index: 2;
+    }
+
+    .btn-area {
+      position: relative;
+      width: 100%;
+      height: 85px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    #yesBtn {
+      background: var(--success);
+      color: #071b18;
+      padding: 12px 24px;
+      z-index: 2;
+    }
+
+    #runawayBtn {
+      background: #ef476f;
+      color: #fff;
+      padding: 12px 24px;
+      position: relative;
+      z-index: 3;
+      transition: left 0.16s ease, top 0.16s ease, transform 0.16s ease;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      min-height: 24px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--accent2);
+      font-weight: 500;
+    }
+
+    /* Page 2: Scanner */
+    .scan-bar-wrap {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 16px 0;
+    }
+
+    .scan-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    .stats-grid {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .stats-grid.show {
+      display: grid;
+      animation: fadeSlide 0.35s ease;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent2);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Page 3: Quiz */
+    .quiz-q {
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      transition: all 0.2s ease;
+    }
+
+    .opt-btn:hover {
+      background: rgba(255, 77, 141, 0.18);
+      border-color: var(--accent);
+    }
+
+    .quiz-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Page 4: Roast Vault */
+    .roast-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .roast-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      min-height: 120px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.2s ease, background 0.25s ease;
+    }
+
+    .roast-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .roast-card.revealed {
+      background: rgba(255, 183, 3, 0.12);
+      border-color: rgba(255, 183, 3, 0.45);
+    }
+
+    .roast-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #ff9ebb;
+    }
+
+    .roast-secret {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* Page 5: Certificate */
+    .cert {
+      background: linear-gradient(145deg, rgba(255, 183, 3, 0.14), rgba(255, 77, 141, 0.14));
+      border: 1.5px solid rgba(255, 183, 3, 0.5);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+
+    .cert-tag {
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent2);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cert-name {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin: 6px 0;
+      color: #fff;
+    }
+
+    .cert-rank {
+      display: inline-block;
+      margin: 8px 0 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .signature {
+      display: block;
+      margin-top: 8px;
+      color: var(--accent2);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 999;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <span id="pageLabel">Page 1 of 5</span>
+      <div class="top-right">
+        <button class="music-btn" id="musicToggle" title="Background Music">🎵 Music: Off</button>
+        <span class="badge">OLIVE 🫒 vs CHUM 🤡</span>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="step-dot active" id="dot-0"></div>
+      <div class="step-dot" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+      <div class="step-dot" id="dot-4"></div>
+    </div>
+
+    <!-- PAGE 1: SECURITY & RUNAWAY BUTTON -->
+    <section class="page active" id="page-0">
+      <h1>Roko! Olive Ki Adalat Lag Gayi Hai 🛑</h1>
+      <p class="sub">
+        Entry sirf <strong>Chum</strong> ke liye hai. Aage jaane se pehle sach bolna—warna Olive ka system khud pakad lega.
+      </p>
+
+      <div class="prank-box" id="prankBox">
+        <div class="prank-q">
+          Kya Chum, Olive ki har baat bina bahaane banaye maan leta hai?
+        </div>
+        <div class="btn-area" id="btnArea">
+          <button class="btn" id="yesBtn">Haan, Bilkul! 😇</button>
+          <button class="btn" id="runawayBtn">Nahi 🙄</button>
+        </div>
+      </div>
+
+      <div class="feedback" id="prankMsg"></div>
+
+      <div class="nav-row">
+        <button class="btn btn-primary" id="toPage1Btn" disabled style="opacity: 0.45;">
+          Agla Page ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: BRAIN & DRAMA SCANNER -->
+    <section class="page" id="page-1">
+      <h1>Chum Brain &amp; Drama Scanner 🧠</h1>
+      <p class="sub">
+        Olive ke special radar par abhi Chum ka live scan chal raha hai... report aane wali hai.
+      </p>
+
+      <button class="btn btn-primary" id="startScanBtn">Scan Shuru Karo 🔍</button>
+
+      <div class="scan-bar-wrap">
+        <div class="scan-bar" id="scanBar"></div>
+      </div>
+      <div class="feedback" id="scanStatus">Ready to scan Chum...</div>
+
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-val">98%</div>
+          <div class="stat-label">Fake Seriousness</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">0.4%</div>
+          <div class="stat-label">Waqt Ki Pabandi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">∞</div>
+          <div class="stat-label">Bahaane Banane Ki Speed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">100%</div>
+          <div class="stat-label">Olive Se Tang Hone Ka Level</div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goToPage(0)">⬅ Pichay</button>
+        <button class="btn btn-primary" onclick="goToPage(2)">Agla Page ➔</button>
+      </div>
+    </section>
+
+    <!-- PAGE 3: SACHAI QUIZ -->
+    <section class="page" id="page-2">
+      <h1>Olive Ka "Sachai" Quiz 🎯</h1>
+      <p class="sub">
+        Jo bhi option dabao ge, Olive se asliyat chhupi nahi rahegi. Jawab do Chum!
+      </p>
+
+      <div class="quiz-q" id="quizQuestion"></div>
+      <div class="options" id="quizOptions"></div>
+      <div class="feedback" id="quizFeedback"></div>
+      <div class="quiz-dots" id="quizProgressText">Sawal 1 / 3</div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goToPage(1)">⬅ Pichay</button>
+        <button class="btn btn-primary" onclick="goToPage(3)">Agla Page ➔</button>
+      </div>
+    </section>
+
+    <!-- PAGE 4: ROAST VAULT -->
+    <section class="page" id="page-3">
+      <h1>Chum Ki Khufiya Files 🔥</h1>
+      <p class="sub">
+        Olive ne yeh 4 files sambhaal kar rakhi thin. Click karo aur apna sach dekho!
+      </p>
+
+      <div class="roast-grid">
+        <div class="roast-card" onclick="revealCard(this, 'Bahaana #1', '“Bas abhi nikal raha hoon” ka matlab hota hai Chum abhi bistar se utha bhi nahi.')">
+          <div class="roast-title">File #01 🔒</div>
+          <div class="roast-secret">Tap karke dekho</div>
+        </div>
+
+        <div class="roast-card" onclick="revealCard(this, 'Mood Swing', 'Ek minute pehle full chill, agle minute aise jaise duniya ka saara bojh Chum par ho.')">
+          <div class="roast-title">File #02 🔒</div>
+          <div class="roast-secret">Tap karke dekho</div>
+        </div>
+
+        <div class="roast-card" onclick="revealCard(this, 'Classic Reply', 'Jab Olive ki baat ka jawab na ho toh “acha” ya “haan” bol kar kaam chala lena.')">
+          <div class="roast-title">File #03 🔒</div>
+          <div class="roast-secret">Tap karke dekho</div>
+        </div>
+
+        <div class="roast-card" onclick="revealCard(this, 'Olive Ka Note', 'Tang karne ka haq sirf khaas logon ko hota hai—aur Olive yeh kaam poori imandari se karti hai.')">
+          <div class="roast-title">File #04 🔒</div>
+          <div class="roast-secret">Tap karke dekho</div>
+        </div>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goToPage(2)">⬅ Pichay</button>
+        <button class="btn btn-primary" onclick="goToPage(4)">Final Page ➔</button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: FINAL CERTIFICATE -->
+    <section class="page" id="page-4">
+      <h1>Aakhri Faisla Aa Gaya! 🏆</h1>
+      <p class="sub">
+        Saare tests mukammal ho gaye. Yeh rahi Olive ki taraf se Chum ki official sanad:
+      </p>
+
+      <div class="cert">
+        <div class="cert-tag">Official Tang-Karo Certificate</div>
+        <div class="cert-name">CHUM</div>
+        <div class="cert-rank">🏅 Certified Drama &amp; Bahaana Specialist</div>
+        <p class="sub" style="margin-bottom: 10px;">
+          Is baat ki tasdeeq ki jaati hai ke Chum ko aise hi bewajah tang karna Olive ka sabse pasandeeda mashghala hai. Screenshot le lo, kaam aayega!
+        </p>
+        <span class="signature">— Signed with mischief by Olive 🫒✨</span>
+      </div>
+
+      <div class="nav-row">
+        <button class="btn btn-secondary" onclick="goToPage(3)">⬅ Pichay</button>
+        <button class="btn btn-primary" id="restartBtn">Phir Se Shuru Karo 🔄</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // BUILT-IN FUNNY BACKGROUND MUSIC (No external MP3 needed!)
+    let audioCtx = null;
+    let musicPlaying = false;
+    let musicTimer = null;
+    let noteStep = 0;
+
+    // Playful, quirky pizzicato-style melody
+    const melody = [
+      { freq: 392.00, dur: 0.16 }, // G4
+      { freq: 440.00, dur: 0.16 }, // A4
+      { freq: 493.88, dur: 0.16 }, // B4
+      { freq: 523.25, dur: 0.24 }, // C5
+      { freq: 493.88, dur: 0.16 }, // B4
+      { freq: 440.00, dur: 0.16 }, // A4
+      { freq: 392.00, dur: 0.24 }, // G4
+      { freq: 329.63, dur: 0.20 }, // E4
+      { freq: 392.00, dur: 0.16 }, // G4
+      { freq: 523.25, dur: 0.16 }, // C5
+      { freq: 659.25, dur: 0.22 }, // E5
+      { freq: 587.33, dur: 0.18 }, // D5
+      { freq: 523.25, dur: 0.28 }, // C5
+      { freq: 0, dur: 0.18 }       // Rest
+    ];
+
+    const musicToggle = document.getElementById("musicToggle");
+
+    function playSingleNote(freq, duration) {
+      if (!audioCtx || freq === 0) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.09, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    }
+
+    function playBoingSound() {
+      if (!audioCtx || !musicPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.14);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    }
+
+    function startMusic() {
+      if (musicPlaying) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      musicPlaying = true;
+      musicToggle.textContent = "🔊 Music: On";
+
+      function loopNotes() {
+        if (!musicPlaying) return;
+        const note = melody[noteStep % melody.length];
+        playSingleNote(note.freq, note.dur);
+        noteStep++;
+        musicTimer = setTimeout(loopNotes, (note.dur + 0.09) * 1000);
+      }
+      loopNotes();
+    }
+
+    function stopMusic() {
+      musicPlaying = false;
+      clearTimeout(musicTimer);
+      musicToggle.textContent = "🔇 Music: Off";
+    }
+
+    musicToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (musicPlaying) stopMusic();
+      else startMusic();
+    });
+
+    // Auto-start playful music on first interaction with the page
+    let autoStarted = false;
+    document.body.addEventListener("pointerdown", () => {
+      if (!autoStarted) {
+        autoStarted = true;
+        startMusic();
+      }
+    }, { once: true });
+
+    // PAGE NAVIGATION
+    let currentPage = 0;
+    const totalPages = 5;
+
+    function goToPage(index) {
+      if (index < 0 || index >= totalPages) return;
+
+      document.getElementById(`page-${currentPage}`).classList.remove("active");
+      currentPage = index;
+      document.getElementById(`page-${currentPage}`).classList.add("active");
+
+      document.getElementById("pageLabel").textContent = `Page ${currentPage + 1} of ${totalPages}`;
+
+      for (let i = 0; i < totalPages; i++) {
+        const dot = document.getElementById(`dot-${i}`);
+        dot.classList.remove("active", "done");
+        if (i < currentPage) dot.classList.add("done");
+        if (i === currentPage) dot.classList.add("active");
+      }
+
+      if (currentPage === 4) {
+        launchConfetti();
+      }
+    }
+
+    // PAGE 1: Runaway button logic
+    const runawayBtn = document.getElementById("runawayBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const btnArea = document.getElementById("btnArea");
+    const prankMsg = document.getElementById("prankMsg");
+    const toPage1Btn = document.getElementById("toPage1Btn");
+
+    const dodgeLines = [
+      "Arey! 'Nahi' kahan bhaag gaya? 😂",
+      "Pakad ke dikhao na Chum!",
+      "Olive ke system ne 'Nahi' reject kar diya hai 🚫",
+      "Bas 'Haan' hi likha hai naseeb mein!"
+    ];
+    let dodgeCount = 0;
+
+    function moveRunawayBtn() {
+      playBoingSound();
+      const areaRect = btnArea.getBoundingClientRect();
+      const btnRect = runawayBtn.getBoundingClientRect();
+
+      const maxX = Math.max(10, areaRect.width - btnRect.width - 10);
+      const maxY = Math.max(10, areaRect.height - btnRect.height - 6);
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      runawayBtn.style.position = "absolute";
+      runawayBtn.style.left = `${randomX}px`;
+      runawayBtn.style.top = `${randomY}px`;
+
+      prankMsg.textContent = dodgeLines[dodgeCount % dodgeLines.length];
+      dodgeCount++;
+    }
+
+    runawayBtn.addEventListener("mouseenter", moveRunawayBtn);
+    runawayBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveRunawayBtn();
+    }, { passive: false });
+    runawayBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      moveRunawayBtn();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      prankMsg.textContent = "Shabash! Aaj Chum ne Olive ke samne sach maan hi liya 😄";
+      toPage1Btn.disabled = false;
+      toPage1Btn.style.opacity = "1";
+    });
+
+    toPage1Btn.addEventListener("click", () => {
+      if (!toPage1Btn.disabled) goToPage(1);
+    });
+
+    // PAGE 2: Scanner logic
+    const startScanBtn = document.getElementById("startScanBtn");
+    const scanBar = document.getElementById("scanBar");
+    const scanStatus = document.getElementById("scanStatus");
+    const statsGrid = document.getElementById("statsGrid");
+
+    startScanBtn.addEventListener("click", () => {
+      statsGrid.classList.remove("show");
+      scanBar.style.width = "0%";
+      let progress = 0;
+      const steps = [
+        "Chum ke purane bahaane scan ho rahe hain...",
+        "Serious face ka level naapa ja raha hai...",
+        "Olive ko diye gaye bhoole waade check ho rahe hain...",
+        "Report tayyar ho gayi!"
+      ];
+
+      const timer = setInterval(() => {
+        progress += 25;
+        scanBar.style.width = `${progress}%`;
+        scanStatus.textContent = steps[Math.min(steps.length - 1, progress / 25 - 1)];
+
+        if (progress >= 100) {
+          clearInterval(timer);
+          statsGrid.classList.add("show");
+        }
+      }, 450);
+    });
+
+    // PAGE 3: Quiz logic
+    const quizData = [
+      {
+        q: "1. Jab Chum late hota hai toh Olive ko sabse pehle kya bolta hai?",
+        options: [
+          "Traffic bohat thi!",
+          "Main toh bas nikal hi raha tha",
+          "Tumne time galat bataya tha"
+        ],
+        reply: "Olive ko pata hai yeh teeno hi Chum ke classic dialogues hain! 😂"
+      },
+      {
+        q: "2. Jab Olive kisi baat par Chum ko tang karti hai toh reaction kya hota hai?",
+        options: [
+          "Bilkul gussa nahi hota (sabse bada jhooth)",
+          "Ajeeb sa muh bana kar dekhna",
+          "Koi bahaana bana kar baat badalna"
+        ],
+        reply: "Pakda gaya! Chehra sab kuch bol deta hai. 😏"
+      },
+      {
+        q: "3. Olive ne yeh website kyun banayi hai?",
+        options: [
+          "Chum ko izzat dene ke liye",
+          "Chum ko aise hi tang karne ke liye",
+          "Koi serious kaam tha"
+        ],
+        reply: "100% sahi jawab—sirf aur sirf tang karne ke liye! 🎉"
+      }
+    ];
+
+    let qIndex = 0;
+    const quizQuestion = document.getElementById("quizQuestion");
+    const quizOptions = document.getElementById("quizOptions");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const quizProgressText = document.getElementById("quizProgressText");
+
+    function renderQuiz() {
+      const item = quizData[qIndex];
+      quizQuestion.textContent = item.q;
+      quizOptions.innerHTML = "";
+      quizFeedback.textContent = "";
+      quizProgressText.textContent = `Sawal ${qIndex + 1} / ${quizData.length}`;
+
+      item.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          quizFeedback.textContent = item.reply;
+          setTimeout(() => {
+            if (qIndex < quizData.length - 1) {
+              qIndex++;
+              renderQuiz();
+            } else {
+              quizProgressText.textContent = "Quiz mukammal! Agle page par chalo.";
+            }
+          }, 1200);
+        };
+        quizOptions.appendChild(btn);
+      });
+    }
+    renderQuiz();
+
+    // PAGE 4: Roast Vault
+    function revealCard(el, title, secret) {
+      el.classList.add("revealed");
+      el.innerHTML = `<div class="roast-title">${title}</div><div class="roast-secret">${secret}</div>`;
+    }
+
+    // PAGE 5: Confetti & Restart
+    function launchConfetti() {
+      const colors = ["#ff4d8d", "#ffb703", "#2ec4b6", "#8338ec", "#ffffff"];
+      for (let i = 0; i < 40; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = `${1.8 + Math.random() * 1.8}s`;
+        piece.style.animationDelay = `${Math.random() * 0.5}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4000);
+      }
+    }
+
+    document.getElementById("restartBtn").addEventListener("click", () => {
+      qIndex = 0;
+      renderQuiz();
+      goToPage(0);
+    });
+  </script>
+</body>
+</html>
